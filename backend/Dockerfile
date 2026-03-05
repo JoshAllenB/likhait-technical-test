@@ -47,6 +47,9 @@ RUN find . -type f -name "*.rb" -exec dos2unix {} \; && \
 # Precompile bootsnap code for faster boot times
 RUN bundle exec bootsnap precompile --gemfile app/ lib/
 
+# Make sure bundle bin is in PATH
+ENV PATH="/rails/bin:/rails/vendor/bundle/ruby/3.3.0/bin:${PATH}"
+
 # Entrypoint prepares the database
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
