@@ -45,7 +45,9 @@ export function ExpenseForm({
         });
       },
     });
-    
+
+  const today = new Date().toISOString().split("T")[0]; // Today's date in YYYY-MM-DD format
+
   const formStyle: React.CSSProperties = {
     display: "flex",
     flexDirection: "column",
@@ -149,6 +151,7 @@ export function ExpenseForm({
         error={errors.date}
         fullWidth
         required
+        max={today}
       />
 
       <div style={buttonGroupStyle}>
