@@ -6,7 +6,6 @@ class Api::CategoriesController < ApplicationController
 
   def create
     category = Category.new(category_params)
-    
     if category.save
       render json: category, status: :created
     else
