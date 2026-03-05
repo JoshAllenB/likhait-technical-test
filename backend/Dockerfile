@@ -30,6 +30,20 @@ RUN bundle config set --local deployment 'false' && \
 # Copy application code
 COPY . .
 
+# COMPREHENSIVE LINE ENDING FIX
+# Fix all Ruby files, bin files, and important config files
+RUN find . -type f -name "*.rb" -exec dos2unix {} \; && \
+    find . -type f -name "*.rake" -exec dos2unix {} \; && \
+    find . -type f -name "*.yml" -exec dos2unix {} \; && \
+    find . -type f -name "*.yaml" -exec dos2unix {} \; && \
+    find . -type f -name "*.erb" -exec dos2unix {} \; && \
+    find bin/ -type f -exec dos2unix {} \; && \
+    find config/ -type f -name "*.rb" -exec dos2unix {} \; && \
+    chmod +x bin/*
+
+# Also fix the ruby interpreter itself if needed (this is rare)
+# RUN dos2unix /usr/local/bin/ruby 2>/dev/null || true
+
 # Precompile bootsnap code for faster boot times
 RUN bundle exec bootsnap precompile --gemfile app/ lib/
 
