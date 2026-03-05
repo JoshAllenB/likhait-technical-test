@@ -63,13 +63,7 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
     setIsSubmitting(true);
     try {
       await onSubmit(formData);
-      // Reset form on success
-      setFormData({
-        amount: "",
-        description: "",
-        category: "",
-        date: formatDate(new Date()),
-      });
+      // No longer need to reset form here, as parent component can decide what to do after submission
       setErrors({});
     } catch (error) {
       console.error("Form submission error:", error);
