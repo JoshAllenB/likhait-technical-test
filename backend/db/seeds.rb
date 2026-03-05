@@ -147,7 +147,9 @@ while current_date <= end_date
         category: category,
         date: current_date,
         created_at: current_date,
-        updated_at: current_date
+        updated_at: current_date,
+        payer_name: ["John", "Jane", "Mike", "Anna"].sample
+
       )
 
       expense_count += 1
