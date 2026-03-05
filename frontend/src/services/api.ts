@@ -52,12 +52,25 @@ export async function fetchCategories(): Promise<
 export async function createExpense(data: ExpenseFormData): Promise<Expense> {
   // Convert category name to category_id
   const categories = await fetchCategories();
-  const category = categories.find((c) => c.name === data.category);
+  let categoryId: number | undefined;
+
+  const existingCategory = categories.find(
+    (c) => c.name.toLowerCase() === data.category.toLowerCase(),
+  );
+
+  if (existingCategory) {
+    // Use existing category
+    categoryId = existingCategory.id;
+  } else {
+    // Create a new category for custom names
+    const newCategory = await createCategory(data.category);
+    categoryId = newCategory.id;
+  }
 
   const expenseData = {
     description: data.description,
     amount: data.amount,
-    category_id: category?.id,
+    category_id: categoryId,
     date: data.date,
   };
 
@@ -70,7 +83,30 @@ export async function createExpense(data: ExpenseFormData): Promise<Expense> {
   });
 
   if (!response.ok) {
+    const errorData = await response.json().catch(() => null);
+    console.error("Server error response:", errorData);
     throw new Error("Failed to create expense");
+  }
+
+  return response.json();
+}
+
+/**
+ * Create a new category
+ */
+export async function createCategory(
+  name: string,
+): Promise<{ id: number; name: string }> {
+  const response = await fetch(`${API_BASE_URL}/categories`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ name }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to create category");
   }
 
   return response.json();
